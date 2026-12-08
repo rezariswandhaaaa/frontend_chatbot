@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_project/Authorized/admin_screen.dart';
 import 'package:my_project/services/auth_service.dart';
 import 'package:email_validator/email_validator.dart';
@@ -8,7 +8,7 @@ class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  _LoginScreenState createState() => _LoginScreenState();
+  State <LoginScreen> createState() => _LoginScreenState();
 }
 
 class _LoginScreenState extends State<LoginScreen> {
@@ -136,7 +136,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             context,
                             MaterialPageRoute(
                                 builder: (context) =>
-                                     ForgotPasswordScreen()),
+                                     const ForgotPasswordScreen()),
                           ); 
                         },
                         child: const Text(
@@ -237,7 +237,7 @@ class _LoginScreenState extends State<LoginScreen> {
       // Login berhasil, lanjutkan ke AdminScreen
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => AdminScreen()),
+        MaterialPageRoute(builder: (context) => const AdminScreen()),
       );
     }
   }

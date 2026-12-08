@@ -1,10 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_project/services/api_service.dart';
 import 'admin_screen.dart'; // Pastikan Anda mengganti dengan path yang sesuai
 
 class AddFormScreen extends StatefulWidget {
+  const AddFormScreen({super.key});
+
   @override
-  _AddFormScreenState createState() => _AddFormScreenState();
+  State<AddFormScreen> createState() => _AddFormScreenState();
 }
 
 class _AddFormScreenState extends State<AddFormScreen> {
@@ -12,6 +14,13 @@ class _AddFormScreenState extends State<AddFormScreen> {
   final TextEditingController _questionController = TextEditingController();
   final TextEditingController _answerController = TextEditingController();
   bool _isLoading = false;
+
+  @override
+  void dispose() {
+    _questionController.dispose();
+    _answerController.dispose();
+    super.dispose();
+  }
 
   Future<void> _submitData() async {
     final String questionText = _questionController.text.trim();
@@ -34,15 +43,20 @@ class _AddFormScreenState extends State<AddFormScreen> {
         answer: answerText,
       );
 
+      if (!mounted) return;
+
+      final message = response['message']?.toString()
+          ?? 'Data berhasil disimpan';
+
       // Menampilkan pesan sukses
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(response['message'])),
+       ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message)),
       );
 
       // Reset form dan kembali ke AdminScreen
       Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (context) => AdminScreen()),
+        MaterialPageRoute(builder: (context) => const AdminScreen()),
         (route) => false,
       );
     } catch (e) {
@@ -50,9 +64,11 @@ class _AddFormScreenState extends State<AddFormScreen> {
         SnackBar(content: Text(e.toString())),
       );
     } finally {
-      setState(() {
-        _isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
 

@@ -1,10 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_project/ui/chatbot_screen.dart';
 import '../login/loginscreen.dart'; // Pastikan Anda mengimpor LoginScreen
 
 class LandingPage extends StatefulWidget {
+  const LandingPage({super.key});
+
   @override
-  _LandingPageState createState() => _LandingPageState();
+  State <LandingPage> createState() => _LandingPageState();
 }
 
 class _LandingPageState extends State<LandingPage> {
@@ -49,7 +51,7 @@ class _LandingPageState extends State<LandingPage> {
                             borderRadius: BorderRadius.circular(10),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.grey.withOpacity(0.5),
+                                color: Colors.grey.withValues(alpha: 0.5),
                                 spreadRadius: 5,
                                 blurRadius: 7,
                                 offset: const Offset(0, 3),
@@ -102,7 +104,7 @@ class _LandingPageState extends State<LandingPage> {
                 const SizedBox(height: 80),
                 Padding(
                   padding: const EdgeInsets.all(16.0),
-                  child: Container(
+                  child: SizedBox(
                     width: 600,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,

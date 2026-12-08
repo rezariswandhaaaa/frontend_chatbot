@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
+import 'package:my_project/utils/app_logger.dart';
 import 'package:http/http.dart' as http;
 
 class ApiService {
@@ -76,20 +77,20 @@ class ApiService {
 
   Future<void> updateQuestion(int id, Map<String, dynamic> data) async {
     try {
-      print('Mengirim data: $data');
+      logger.i('Mengirim data: $data');
       final response = await http.put(
         Uri.parse('$baseUrl/edit/$id'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode(data),
       );
-      print('Respons dari API: ${response.body}');
+      logger.i('Respons dari API: ${response.body}');
       if (response.statusCode == 200) {
-        print('Pertanyaan berhasil diperbarui');
+        logger.i('Pertanyaan berhasil diperbarui');
       } else {
         throw Exception('Failed to update question: ${response.body}');
       }
     } catch (e) {
-      print('Error: $e');
+      logger.e('Error: $e');
       throw Exception('Something went wrong while updating the question');
     }
   }
@@ -105,7 +106,7 @@ class ApiService {
 
       if (response.statusCode == 200) {
         // Jika berhasil dihapus
-        print('Pertanyaan berhasil dihapus');
+        logger.i('Pertanyaan berhasil dihapus');
       } else {
         // Parsing pesan error dari respons
         final responseBody = json.decode(response.body);
@@ -127,11 +128,11 @@ class ApiService {
       if (response.statusCode == 200) {
         return true; // Email berhasil dikirim
       } else {
-        print("Error: ${response.body}");
+        logger.e("Error: ${response.body}");
         return false; // Gagal mengirim email
       }
     } catch (e) {
-      print("Exception: $e");
+      logger.e("Exception: $e");
       return false;
     }
   }
@@ -162,13 +163,13 @@ class ApiService {
 
       // Cek status code
       if (response.statusCode == 200) {
-        print('Upload berhasil: ${response.body}');
+        logger.i('Upload berhasil: ${response.body}');
       } else {
-        print('Upload gagal: ${response.statusCode}');
-        print('Error: ${response.body}');
+        logger.e('Upload gagal: ${response.statusCode}');
+        logger.e('Error: ${response.body}');
       }
     } catch (e) {
-      print('Terjadi kesalahan: $e');
+      logger.e('Terjadi kesalahan: $e');
     }
   }
 

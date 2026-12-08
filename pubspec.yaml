@@ -42,6 +42,8 @@ dependencies:
   flutter_dotenv: ^5.2.1
   
 
+  material_ui: any
+  logger: ^2.8.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

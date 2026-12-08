@@ -1,9 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_project/services/api_service.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
+  const ForgotPasswordScreen({super.key});
+
   @override
-  _ForgotPasswordScreenState createState() => _ForgotPasswordScreenState();
+  State <ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
 }
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
@@ -75,8 +77,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   ElevatedButton(
                     onPressed: _isLoading ? null : _resetPassword,
                     child: _isLoading
-                        ? CircularProgressIndicator(color: Colors.white)
-                        : Text("Reset Password"),
+                        ? const CircularProgressIndicator(color: Colors.white)
+                        : const Text("Reset Password"),
                   ),
                 ],
               ),

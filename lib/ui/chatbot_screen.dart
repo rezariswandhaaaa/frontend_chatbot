@@ -1,19 +1,19 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_project/services/api_service.dart';
-import 'package:my_project/ui/landingpage.dart'; // Import ApiService
+import 'package:my_project/ui/landingpage.dart'; 
 import 'package:url_launcher/url_launcher.dart';
 
 class ChatBotScreen extends StatefulWidget {
-  const ChatBotScreen({Key? key}) : super(key: key);
+  const ChatBotScreen({super.key});
 
   @override
-  _ChatBotScreenState createState() => _ChatBotScreenState();
+  State <ChatBotScreen> createState() => _ChatBotScreenState();
 }
 
 class _ChatBotScreenState extends State<ChatBotScreen> {
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scrollController = ScrollController();
-  List<Map<String, String>> _messages = [];
+  final List<Map<String, String>> _messages = [];
   bool _isLoading = false;
   String _selectedCategory = 'Informasi Umum'; // Default category
 
@@ -73,7 +73,7 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
         _messages.add({
           'sender': 'bot',
           'text':
-              'Klik di sini untuk menghubungi admin: https://wa.me/6287717659395',
+              'Klik di sini untuk menghubungi admin: https://wa.me/6287715200505',
         });
       });
     }
@@ -133,7 +133,7 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
                           Navigator.pop(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => LandingPage(),
+                                builder: (context) => const LandingPage(),
                               ));
                         },
                       ),
@@ -146,7 +146,7 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
                       Text(
                         'Chat with us anytime, anywhere!',
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.9),
+                          color: Colors.white.withValues(alpha: 0.9),
                           fontSize: 14,
                         ),
                       ),
@@ -399,7 +399,7 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
               child: isWhatsAppLink
                   ? InkWell(
                       onTap: () => _openWhatsApp(text.split(': ')[1].trim()),
-                      child: Text(
+                      child: const Text(
                         'Klik di sini untuk menghubungi admin.',
                         style: TextStyle(
                           color: Colors.blue,

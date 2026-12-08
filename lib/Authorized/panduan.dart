@@ -1,10 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_project/Authorized/admin_screen.dart';
 import 'package:my_project/ui/landingpage.dart';
 
 class PanduanScreen extends StatefulWidget {
+  const PanduanScreen({super.key});
+
   @override
-  _PanduanScreenState createState() => _PanduanScreenState();
+  State <PanduanScreen> createState() => _PanduanScreenState();
 }
 
 class _PanduanScreenState extends State<PanduanScreen> {
@@ -55,7 +57,7 @@ class _PanduanScreenState extends State<PanduanScreen> {
                             'Data Informasi',
                             style: TextStyle(
                               color: isHoveringDataInformasi
-                                  ? Color.fromARGB(255, 255, 0, 0)
+                                  ? const Color.fromARGB(255, 255, 0, 0)
                                   : Colors.black,
                               fontWeight: FontWeight.bold,
                             ),
@@ -64,7 +66,7 @@ class _PanduanScreenState extends State<PanduanScreen> {
                             Navigator.pushReplacement(
                                 context,
                                 MaterialPageRoute(
-                                    builder: (context) => AdminScreen()));
+                                    builder: (context) => const AdminScreen()));
                           },
                         ),
                       ),
@@ -83,7 +85,7 @@ class _PanduanScreenState extends State<PanduanScreen> {
                             'Panduan Form Excel',
                             style: TextStyle(
                               color: isHoveringPanduan
-                                  ? Color.fromARGB(255, 255, 0, 0)
+                                  ? const Color.fromARGB(255, 255, 0, 0)
                                   : Colors.red[400],
                               fontWeight: FontWeight.bold,
                             ),
@@ -113,7 +115,7 @@ class _PanduanScreenState extends State<PanduanScreen> {
                             Navigator.pushAndRemoveUntil(
                               context,
                               MaterialPageRoute(
-                                  builder: (context) => LandingPage()),
+                                  builder: (context) => const LandingPage()),
                               (Route<dynamic> route) =>
                                   false, // Menghapus semua rute sebelumnya
                             );

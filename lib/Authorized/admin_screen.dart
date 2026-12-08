@@ -1,13 +1,16 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_project/Authorized/addform.dart';
 import 'package:my_project/Authorized/panduan.dart';
 import 'package:my_project/services/api_service.dart';
 import 'package:my_project/ui/landingpage.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:my_project/utils/app_logger.dart';
 
 class AdminScreen extends StatefulWidget {
+  const AdminScreen({super.key});
+
   @override
-  _AdminScreenState createState() => _AdminScreenState();
+  State<AdminScreen> createState() => _AdminScreenState();
 }
 
 class _AdminScreenState extends State<AdminScreen> {
@@ -35,6 +38,8 @@ class _AdminScreenState extends State<AdminScreen> {
         withData: true, // Tambahkan ini untuk mendapatkan 'bytes'
       );
 
+      if (!mounted) return;
+
       if (result != null) {
         // Ambil bytes dari file yang dipilih
         final bytes = result.files.single.bytes;
@@ -48,19 +53,26 @@ class _AdminScreenState extends State<AdminScreen> {
           if (fileExtension != null && (fileExtension == 'xlsx')) {
             // Upload file ke server
             await _apiService.uploadExcel(bytes);
-            print('File uploaded successfully!');
+            logger.i('File uploaded successfully!');
           } else {
-            print('Invalid file extension.');
+            logger.i('File tidak valid.');
           }
         } else {
-          print('File bytes are null.');
+          logger.i('File bytes are null.');
         }
       } else {
-        print('No file selected.');
+        logger.i('Tidak ada file dipilih');
       }
     } catch (e) {
-      print('Error: $e');
+      logger.e('Error upload file', error: e);
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Gagal mengunggah file: $e')),
+    );
     }
+
 
     setState(() {
       _questions = _apiService.getQuestionsWithAnswers();
@@ -110,7 +122,7 @@ class _AdminScreenState extends State<AdminScreen> {
                             'Data Informasi',
                             style: TextStyle(
                               color: isHoveringDataInformasi
-                                  ? Color.fromARGB(
+                                  ? const Color.fromARGB(
                                       255, 255, 0, 0) // Warna merah saat hover
                                   : Colors.red[300],
                               fontWeight: FontWeight.bold,
@@ -136,7 +148,7 @@ class _AdminScreenState extends State<AdminScreen> {
                             'Panduan Form Excel',
                             style: TextStyle(
                               color: isHoveringPanduan
-                                  ? Color.fromARGB(
+                                  ? const Color.fromARGB(
                                       255, 255, 0, 0) // Warna merah saat hover
                                   : Colors.black,
                               fontWeight: FontWeight.bold,
@@ -146,7 +158,7 @@ class _AdminScreenState extends State<AdminScreen> {
                             Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(
-                                  builder: (context) => PanduanScreen()),
+                                  builder: (context) => const PanduanScreen()),
                             );
                           },
                         ),
@@ -174,7 +186,7 @@ class _AdminScreenState extends State<AdminScreen> {
                             Navigator.pushAndRemoveUntil(
                               context,
                               MaterialPageRoute(
-                                  builder: (context) => LandingPage()),
+                                  builder: (context) => const LandingPage()),
                               (Route<dynamic> route) =>
                                   false, // Menghapus semua rute sebelumnya
                             );
@@ -224,7 +236,8 @@ class _AdminScreenState extends State<AdminScreen> {
                                 Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                        builder: (context) => AddFormScreen()));
+                                        builder: (context) =>
+                                            const AddFormScreen()));
                               },
                               icon: const Icon(Icons.add, color: Colors.white),
                               label: const Text(
@@ -525,7 +538,7 @@ class _AdminScreenState extends State<AdminScreen> {
                                                               ElevatedButton(
                                                                 onPressed:
                                                                     () async {
-                                                                  print(
+                                                                  logger.i(
                                                                       'Tombol Simpan ditekan');
                                                                   try {
                                                                     await _apiService
@@ -539,7 +552,7 @@ class _AdminScreenState extends State<AdminScreen> {
                                                                             answerController.text
                                                                       },
                                                                     );
-                                                                    print(
+                                                                    logger.i(
                                                                         'Update berhasil');
                                                                     setState(
                                                                         () {
@@ -550,7 +563,7 @@ class _AdminScreenState extends State<AdminScreen> {
                                                                     Navigator.pop(
                                                                         context);
                                                                   } catch (e) {
-                                                                    print(
+                                                                    logger.e(
                                                                         'Terjadi kesalahan: $e');
                                                                   }
                                                                 },
